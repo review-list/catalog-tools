@@ -8,3 +8,5 @@
 {"t":"2026-12-06T14:10:19+09:00","hour":14,"dow":6,"service":"dxlive","scope":"all","online":57,"free":15,"busy":42}
 {"t":"2026-12-08T03:02:09+09:00","hour":3,"dow":1,"service":"dxlive","scope":"jp","online":28,"free":11,"busy":17}
 {"t":"2026-12-08T03:02:09+09:00","hour":3,"dow":1,"service":"dxlive","scope":"all","online":66,"free":26,"busy":40}
+{"t":"2026-12-13T02:35:53+09:00","hour":2,"dow":6,"service":"dxlive","scope":"jp","online":50,"free":18,"busy":32}
+{"t":"2026-12-13T02:35:53+09:00","hour":2,"dow":6,"service":"dxlive","scope":"all","online":85,"free":31,"busy":54}

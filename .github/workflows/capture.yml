@@ -78,7 +78,23 @@ jobs:
           pip install -r capture/requirements.txt
 
       - name: Install Playwright Chromium
-        run: python -m playwright install --with-deps chromium
+        run: |
+          # ★2026-12-13: packages.microsoft.com が 403 を返し、--with-deps が走らせる
+          # apt-get update が落ちて撮影が丸ごと止まった（5時間の枠を32秒で失った）。
+          # Ubuntu 本家のリポジトリは正常で、落ちたのは Microsoft の分だけ。
+          # Chromium の依存に Microsoft のリポジトリは要らないので、先に外す。
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list \
+                     /etc/apt/sources.list.d/microsoft*.sources
+          for i in 1 2 3; do
+            if python -m playwright install --with-deps chromium; then exit 0; fi
+            echo "::warning::Playwright の導入に失敗（$i 回目）。30秒待って再試行します"
+            sleep 30
+          done
+          # それでも駄目なら依存の導入は諦めて本体だけ入れる。
+          # ubuntu-24.04 のランナーには Chromium が要る共有ライブラリがほぼ入っている。
+          # ここで止めるより、撮影を試して落ちた方が原因が分かる。
+          echo "::warning::--with-deps を諦めて本体だけ入れます"
+          python -m playwright install chromium
 
       - name: Capture
         env:

@@ -14,3 +14,5 @@
 {"t":"2026-12-13T16:14:24+09:00","hour":16,"dow":6,"service":"dxlive","scope":"all","online":66,"free":22,"busy":44}
 {"t":"2026-12-16T17:17:22+09:00","hour":17,"dow":2,"service":"dxlive","scope":"jp","online":33,"free":12,"busy":21}
 {"t":"2026-12-16T17:17:22+09:00","hour":17,"dow":2,"service":"dxlive","scope":"all","online":89,"free":34,"busy":55}
+{"t":"2026-12-18T12:29:30+09:00","hour":12,"dow":4,"service":"dxlive","scope":"jp","online":24,"free":8,"busy":16}
+{"t":"2026-12-18T12:29:30+09:00","hour":12,"dow":4,"service":"dxlive","scope":"all","online":63,"free":16,"busy":47}
